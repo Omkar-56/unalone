@@ -54,10 +54,7 @@ export default function MapView({ plans = [], onPlanClick }) {
     const map = window.L.map(mapRef.current).setView(defaultCenter, userLocation ? 13 : 5);
 
     // Add OpenStreetMap tiles
-    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors',
-      maxZoom: 19,
-    }).addTo(map);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {\n      attribution: '&copy; OpenStreetMap contributors',\n      maxZoom: 19,\n    }).addTo(map);
 
     mapInstanceRef.current = map;
 
@@ -98,8 +95,8 @@ export default function MapView({ plans = [], onPlanClick }) {
       className: 'user-location-marker',
       html: `
         <div style="position: relative;">
-          <div style="width: 20px; height: 20px; background: #3B82F6; border: 3px solid white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>
-          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: rgba(59, 130, 246, 0.2); border-radius: 50%; animation: pulse 2s infinite;"></div>
+          <div style="width: 20px; height: 20px; background: #BB6C43; border: 3px solid white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: rgba(187, 108, 67, 0.25); border-radius: 50%; animation: pulse 2s infinite;"></div>
         </div>
       `,
       iconSize: [40, 40],
@@ -126,9 +123,9 @@ export default function MapView({ plans = [], onPlanClick }) {
         const planIcon = window.L.divIcon({
           className: 'plan-marker',
           html: `
-            <div style="background: white; padding: 8px 12px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 2px solid #3B82F6; cursor: pointer; white-space: nowrap;">
-              <div style="font-weight: 600; color: #1F2937; font-size: 14px;">${plan.title}</div>
-              <div style="font-size: 12px; color: #6B7280;">${plan.participants || 0}/${plan.maxParticipants || 10} joined</div>
+            <div style="background: white; padding: 8px 12px; border-radius: 12px; box-shadow: 0 4px 12px rgba(74,65,60,0.15); border: 2px solid #BB6C43; cursor: pointer; white-space: nowrap;">
+              <div style="font-weight: 600; color: #4A413C; font-size: 14px;">${plan.title}</div>
+              <div style="font-size: 12px; color: #4A413C; opacity: 0.7;">${plan.participants || 0}/${plan.maxParticipants || 10} joined</div>
             </div>
           `,
           iconSize: [150, 60],
@@ -197,16 +194,16 @@ export default function MapView({ plans = [], onPlanClick }) {
 
       {/* Search Bar */}
       <div className="absolute top-4 left-4 right-4 z-[1000]">
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl shadow-lg border border-[#4A413C]/10 overflow-hidden">
           <div className="flex items-center px-4 py-3">
-            <Search className="h-5 w-5 text-gray-400" />
+            <Search className="h-5 w-5 text-[#4A413C]/40" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleManualSearch()}
               placeholder="Search for a location..."
-              className="flex-1 ml-3 outline-none text-gray-900 placeholder-gray-400"
+              className="flex-1 ml-3 outline-none text-[#4A413C] placeholder-[#4A413C]/40 bg-transparent"
             />
             {searchQuery && (
               <button
@@ -214,27 +211,27 @@ export default function MapView({ plans = [], onPlanClick }) {
                   setSearchQuery('');
                   setSearchResults([]);
                 }}
-                className="p-1 hover:bg-gray-100 rounded-lg"
+                className="p-1 hover:bg-[#EBEFEE] rounded-lg transition-colors"
               >
-                <X className="h-4 w-4 text-gray-500" />
+                <X className="h-4 w-4 text-[#4A413C]/60" />
               </button>
             )}
           </div>
 
           {/* Search Results */}
           {searchResults.length > 0 && (
-            <div className="border-t border-gray-200 max-h-60 overflow-y-auto">
+            <div className="border-t border-[#4A413C]/10 max-h-60 overflow-y-auto">
               {searchResults.map((result) => (
                 <button
                   key={result.place_id}
                   onClick={() => handleSelectLocation(result)}
-                  className="w-full px-4 py-3 text-left hover:bg-gray-50 border-b border-gray-100 last:border-0"
+                  className="w-full px-4 py-3 text-left hover:bg-[#EBEFEE] border-b border-[#4A413C]/5 last:border-0 transition-colors"
                 >
                   <div className="flex items-start gap-3">
-                    <MapPin className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                    <MapPin className="h-5 w-5 text-[#BB6C43] flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium text-gray-900">{result.display_name.split(',')[0]}</p>
-                      <p className="text-xs text-gray-500 line-clamp-1">{result.display_name}</p>
+                      <p className="text-sm font-medium text-[#4A413C]">{result.display_name.split(',')[0]}</p>
+                      <p className="text-xs text-[#4A413C]/60 line-clamp-1">{result.display_name}</p>
                     </div>
                   </div>
                 </button>
@@ -243,9 +240,9 @@ export default function MapView({ plans = [], onPlanClick }) {
           )}
 
           {isSearching && (
-            <div className="border-t border-gray-200 px-4 py-3 flex items-center justify-center gap-2">
-              <Loader className="h-4 w-4 text-blue-600 animate-spin" />
-              <span className="text-sm text-gray-600">Searching...</span>
+            <div className="border-t border-[#4A413C]/10 px-4 py-3 flex items-center justify-center gap-2">
+              <Loader className="h-4 w-4 text-[#BB6C43] animate-spin" />
+              <span className="text-sm text-[#4A413C]/70">Searching...</span>
             </div>
           )}
         </div>
@@ -257,28 +254,27 @@ export default function MapView({ plans = [], onPlanClick }) {
         {userLocation && (
           <button
             onClick={handleRecenterMap}
-            className="w-12 h-12 bg-white rounded-xl shadow-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors"
+            className="w-12 h-12 bg-white rounded-xl shadow-lg border border-[#4A413C]/10 flex items-center justify-center hover:bg-[#EBEFEE] transition-colors"
             title="Center on my location"
           >
-            <Navigation className="h-5 w-5 text-blue-600" />
+            <Navigation className="h-5 w-5 text-[#BB6C43]" />
           </button>
         )}
 
         {/* Request Location Button */}
-        {!userLocation && !isLoadingLocation && (
-          <button
+        {!userLocation && !isLoadingLocation && (\n          <button
             onClick={() => setShowLocationPrompt(true)}
-            className="px-4 py-3 bg-white rounded-xl shadow-lg border border-gray-200 flex items-center gap-2 hover:bg-gray-50 transition-colors"
+            className="px-4 py-3 bg-white rounded-xl shadow-lg border border-[#4A413C]/10 flex items-center gap-2 hover:bg-[#EBEFEE] transition-colors"
           >
-            <MapPin className="h-5 w-5 text-blue-600" />
-            <span className="text-sm font-medium text-gray-900">Enable Location</span>
+            <MapPin className="h-5 w-5 text-[#BB6C43]" />
+            <span className="text-sm font-medium text-[#4A413C]">Enable Location</span>
           </button>
         )}
 
         {isLoadingLocation && (
-          <div className="px-4 py-3 bg-white rounded-xl shadow-lg border border-gray-200 flex items-center gap-2">
-            <Loader className="h-5 w-5 text-blue-600 animate-spin" />
-            <span className="text-sm font-medium text-gray-900">Getting location...</span>
+          <div className="px-4 py-3 bg-white rounded-xl shadow-lg border border-[#4A413C]/10 flex items-center gap-2">
+            <Loader className="h-5 w-5 text-[#BB6C43] animate-spin" />
+            <span className="text-sm font-medium text-[#4A413C]">Getting location...</span>
           </div>
         )}
       </div>
@@ -286,11 +282,11 @@ export default function MapView({ plans = [], onPlanClick }) {
       {/* Location Error Message */}
       {locationError && !userLocation && (
         <div className="absolute top-20 left-4 right-4 z-[1000]">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-            <p className="text-sm text-amber-800">{locationError}</p>
+          <div className="bg-[#EBEFEE] border border-[#BB6C43]/30 rounded-xl p-4">
+            <p className="text-sm text-[#4A413C]">{locationError}</p>
             <button
               onClick={() => setShowLocationPrompt(true)}
-              className="mt-2 text-sm font-medium text-amber-900 underline"
+              className="mt-2 text-sm font-medium text-[#BB6C43] hover:underline"
             >
               Search location manually
             </button>
@@ -300,19 +296,19 @@ export default function MapView({ plans = [], onPlanClick }) {
 
       {/* Location Permission Prompt */}
       {showLocationPrompt && (
-        <div className="absolute inset-0 z-[1001] bg-black bg-opacity-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+        <div className="absolute inset-0 z-[1001] bg-[#4A413C]/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-[#4A413C]/10">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <MapPin className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-[#EBEFEE] rounded-xl flex items-center justify-center">
+                <MapPin className="h-6 w-6 text-[#BB6C43]" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">Enable Location</h3>
-                <p className="text-sm text-gray-600">Find plans near you</p>
+                <h3 className="text-lg font-semibold text-[#4A413C]">Enable Location</h3>
+                <p className="text-sm text-[#4A413C]/70">Find plans near you</p>
               </div>
             </div>
 
-            <p className="text-sm text-gray-700 mb-6">
+            <p className="text-sm text-[#4A413C]/80 mb-6">
               We need your location to show nearby meetup plans. You can also search for a location manually.
             </p>
 
@@ -322,13 +318,13 @@ export default function MapView({ plans = [], onPlanClick }) {
                   requestLocation();
                   setShowLocationPrompt(false);
                 }}
-                className="w-full py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors"
+                className="w-full py-3 bg-[#BB6C43] hover:bg-[#a55e39] text-white font-medium rounded-xl transition-all shadow-md shadow-[#BB6C43]/20"
               >
                 Use My Location
               </button>
               <button
                 onClick={() => setShowLocationPrompt(false)}
-                className="w-full py-3 bg-gray-100 text-gray-900 font-medium rounded-xl hover:bg-gray-200 transition-colors"
+                className="w-full py-3 bg-[#EBEFEE] text-[#4A413C] font-medium rounded-xl hover:bg-[#e0e5e4] transition-colors"
               >
                 Search Manually
               </button>
@@ -340,18 +336,14 @@ export default function MapView({ plans = [], onPlanClick }) {
       {/* Add Leaflet CSS animation */}
       <style>{`
         @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.3; }
-        }
-        
-        .leaflet-container {
-          background: #f0f0f0;
-        }
-        
-        .plan-marker,
-        .user-location-marker {
-          background: transparent !important;
-          border: none !important;
+          0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 0;
+          }
         }
       `}</style>
     </div>
