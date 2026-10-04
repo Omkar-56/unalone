@@ -9,13 +9,12 @@ import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import LandingPage from './pages/LandingPage';
 
-
 function App() {
   return (
     <Router>
       <AuthProvider>
         <LocationProvider>
-          <div className="min-h-screen bg-gray-50">
+          <div className="min-h-screen bg-[#EBEFEE] text-[#4A413C]">
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<LandingPage />} />

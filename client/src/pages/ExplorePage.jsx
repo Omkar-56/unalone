@@ -82,7 +82,7 @@ export default function ExplorePage() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // Venue discovery spots on map
-  const [activeVenueType, setActiveVenueType] = useState(null); // 'cafe' | 'restaurant' | 'park' | 'gym' | null
+  const [activeVenueType, setActiveVenueType] = useState(null);
   const [discoveredVenues, setDiscoveredVenues] = useState([]);
   const [isLoadingVenues, setIsLoadingVenues] = useState(false);
 
@@ -185,13 +185,13 @@ export default function ExplorePage() {
       el.className = 'venue-marker-pin';
       el.innerHTML = `
         <div style="
-          background: #1e293b;
+          background: #4A413C;
           color: white;
-          border: 2px solid white;
+          border: 2px solid #BB6C43;
           border-radius: 20px;
-          padding: 4px 9px;
+          padding: 4px 10px;
           cursor: pointer;
-          box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+          box-shadow: 0 4px 14px rgba(187,108,67,0.3);
           display: flex;
           align-items: center;
           gap: 5px;
@@ -345,7 +345,7 @@ export default function ExplorePage() {
     });
   }, [userLocation, currentStyle]);
 
-  // User Marker
+  // User Marker with Terracotta #BB6C43 Pulse
   const addUserMarker = (loc, map) => {
     if (!window.mapboxgl || !map) return;
     if (userMarkerRef.current) userMarkerRef.current.remove();
@@ -353,15 +353,15 @@ export default function ExplorePage() {
     const el = document.createElement('div');
     el.innerHTML = `
       <div style="position:relative;width:22px;height:22px">
-        <div style="position:absolute;inset:0;background:#2563eb;border:3px solid white;border-radius:50%;box-shadow:0 3px 12px rgba(37,99,235,0.4)"></div>
-        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55px;height:55px;background:rgba(37,99,235,0.15);border-radius:50%;animation:pulseRing 2s ease-out infinite"></div>
+        <div style="position:absolute;inset:0;background:#BB6C43;border:3px solid white;border-radius:50%;box-shadow:0 3px 12px rgba(187,108,67,0.45)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55px;height:55px;background:rgba(187,108,67,0.2);border-radius:50%;animation:pulseRing 2s ease-out infinite"></div>
       </div>`;
 
     userMarkerRef.current = new window.mapboxgl.Marker({ element: el, anchor: 'center' })
       .setLngLat([loc.lng, loc.lat])
       .setPopup(
         new window.mapboxgl.Popup({ offset: 16, closeButton: false }).setHTML(
-          '<p style="font-size:12px;font-weight:700;color:#1e293b;margin:0;padding:2px 4px">Your Location</p>'
+          '<p style="font-size:12px;font-weight:700;color:#4A413C;margin:0;padding:2px 4px">Your Location</p>'
         )
       )
       .addTo(map);
@@ -421,13 +421,13 @@ export default function ExplorePage() {
       el.className = 'plan-marker-bubble';
       el.innerHTML = `
         <div style="
-          background: ${isSelected ? '#0f172a' : 'white'};
-          color: ${isSelected ? 'white' : '#0f172a'};
-          border: 1.5px solid ${isSelected ? '#0f172a' : '#cbd5e1'};
+          background: ${isSelected ? '#BB6C43' : 'white'};
+          color: ${isSelected ? 'white' : '#4A413C'};
+          border: 1.5px solid ${isSelected ? '#BB6C43' : '#cbd5e1'};
           border-radius: 14px;
           padding: 6px 10px;
           cursor: pointer;
-          box-shadow: ${isSelected ? '0 8px 24px rgba(15,23,42,0.3)' : '0 4px 14px rgba(0,0,0,0.08)'};
+          box-shadow: ${isSelected ? '0 8px 24px rgba(187,108,67,0.35)' : '0 4px 14px rgba(0,0,0,0.08)'};
           display: flex;
           align-items: center;
           gap: 6px;
@@ -439,7 +439,7 @@ export default function ExplorePage() {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: ${isOwn ? '#3b82f6' : free <= 1 ? '#ef4444' : '#10b981'};
+            background: ${isOwn ? '#BB6C43' : free <= 1 ? '#ef4444' : '#10b981'};
           "></div>
           <div style="font-size: 12px; font-weight: 700;">${plan.title}</div>
           <div style="
@@ -447,8 +447,8 @@ export default function ExplorePage() {
             font-weight: 700;
             padding: 1px 5px;
             border-radius: 8px;
-            background: ${isSelected ? 'rgba(255,255,255,0.2)' : free <= 1 ? '#fee2e2' : '#dcfce7'};
-            color: ${isSelected ? 'white' : free <= 1 ? '#b91c1c' : '#15803d'};
+            background: ${isSelected ? 'rgba(255,255,255,0.25)' : free <= 1 ? '#fee2e2' : '#EBEFEE'};
+            color: ${isSelected ? 'white' : free <= 1 ? '#b91c1c' : '#4A413C'};
           ">
             ${free} left
           </div>
@@ -570,14 +570,10 @@ export default function ExplorePage() {
 
   // Filter plans based on category and time
   const filteredPlans = plans.filter((p) => {
-    // Time filter
     const diffHours = (new Date(p.datetime) - Date.now()) / 3600000;
     if (activeTimeFilter === 'today' && diffHours >= 24) return false;
     if (activeTimeFilter === 'soon' && diffHours >= 3) return false;
-
-    // Category filter
     if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
-
     return true;
   });
 
@@ -591,45 +587,45 @@ export default function ExplorePage() {
     : 'U';
 
   return (
-    <div className="flex flex-col h-screen bg-slate-100 overflow-hidden text-slate-900">
+    <div className="flex flex-col h-screen bg-[#EBEFEE] overflow-hidden text-[#4A413C]">
       {/* Top Header */}
-      <header className="flex-shrink-0 h-16 bg-white border-b border-slate-200 flex items-center px-4 sm:px-6 gap-3 z-30 shadow-xs">
+      <header className="flex-shrink-0 h-16 bg-white border-b border-[#4A413C]/10 flex items-center px-4 sm:px-6 gap-3 z-30 shadow-xs">
         {/* Brand */}
         <div
           onClick={() => navigate('/home')}
           className="flex items-center gap-2.5 cursor-pointer group flex-shrink-0"
           title="Back to Dashboard"
         >
-          <div className="w-9 h-9 bg-slate-900 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+          <div className="w-9 h-9 bg-[#BB6C43] rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-md shadow-[#BB6C43]/20">
             <Map size={18} className="text-white" />
           </div>
-          <span className="font-bold text-lg text-slate-900 tracking-tight hidden sm:inline">
+          <span className="font-bold text-lg text-[#4A413C] tracking-tight hidden sm:inline">
             Unalone
           </span>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="hidden lg:flex items-center gap-1 pl-4 border-l border-slate-200">
+        <div className="hidden lg:flex items-center gap-1 pl-4 border-l border-[#4A413C]/10">
           <button
             onClick={() => navigate('/home')}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A413C]/70 hover:text-[#BB6C43] hover:bg-[#EBEFEE] transition-colors flex items-center gap-1.5"
           >
             <LayoutDashboard size={14} />
             <span>Dashboard</span>
           </button>
-          <button className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-900 flex items-center gap-1.5">
+          <button className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#EBEFEE] text-[#BB6C43] flex items-center gap-1.5">
             <Compass size={14} />
             <span>Explore Map</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#BB6C43] animate-pulse" />
           </button>
         </div>
 
         {/* Search Bar with Mapbox Geocoding Autocomplete */}
         <div className="flex-1 relative max-w-md mx-auto">
-          <div className="flex items-center bg-slate-100 rounded-xl px-3 py-2 gap-2 border border-transparent focus-within:border-slate-300 focus-within:bg-white transition-all">
-            <Search size={15} className="text-slate-400 flex-shrink-0" />
+          <div className="flex items-center bg-[#EBEFEE]/60 rounded-xl px-3 py-2 gap-2 border border-transparent focus-within:border-[#BB6C43] focus-within:bg-white transition-all">
+            <Search size={15} className="text-[#4A413C]/40 flex-shrink-0" />
             <input
-              className="flex-1 bg-transparent text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none min-w-0"
+              className="flex-1 bg-transparent text-xs sm:text-sm text-[#4A413C] placeholder-[#4A413C]/40 outline-none min-w-0"
               placeholder="Search address, neighborhood, city..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -642,29 +638,29 @@ export default function ExplorePage() {
                   setSearchResults([]);
                 }}
               >
-                <X size={14} className="text-slate-400 hover:text-slate-600" />
+                <X size={14} className="text-[#4A413C]/40 hover:text-[#4A413C]" />
               </button>
             )}
-            {isSearching && <Loader2 size={14} className="text-blue-600 animate-spin" />}
+            {isSearching && <Loader2 size={14} className="text-[#BB6C43] animate-spin" />}
           </div>
 
           {/* Autocomplete Dropdown */}
           {searchResults.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden z-50 divide-y divide-slate-100">
+            <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-[#4A413C]/10 overflow-hidden z-50 divide-y divide-[#4A413C]/5">
               {searchResults.map((r) => (
                 <button
                   key={r.id}
                   onClick={() => handleSelectResult(r)}
-                  className="w-full px-4 py-2.5 flex items-center gap-3 hover:bg-slate-50 text-left transition-colors"
+                  className="w-full px-4 py-2.5 flex items-center gap-3 hover:bg-[#EBEFEE]/50 text-left transition-colors"
                 >
-                  <MapPin size={15} className="text-blue-600 flex-shrink-0" />
+                  <MapPin size={15} className="text-[#BB6C43] flex-shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
+                    <p className="text-xs sm:text-sm font-semibold text-[#4A413C] truncate">
                       {r.text || r.place_name.split(',')[0]}
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate">{r.place_name}</p>
+                    <p className="text-[11px] text-[#4A413C]/60 truncate">{r.place_name}</p>
                   </div>
-                  <ChevronRight size={14} className="text-slate-300 flex-shrink-0" />
+                  <ChevronRight size={14} className="text-[#4A413C]/30 flex-shrink-0" />
                 </button>
               ))}
             </div>
@@ -676,11 +672,11 @@ export default function ExplorePage() {
           {/* Toggle Sidebar Button */}
           <button
             onClick={() => setSidebarOpen((v) => !v)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#EBEFEE] hover:bg-[#EBEFEE]/80 rounded-xl text-xs font-semibold text-[#4A413C] transition-colors"
           >
             <SlidersHorizontal size={14} />
             <span className="hidden sm:inline">{sidebarOpen ? 'Hide List' : 'Show List'}</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">
+            <span className="px-1.5 py-0.2 rounded-full bg-white text-[#4A413C] text-[10px] font-bold border border-[#4A413C]/10">
               {filteredPlans.length}
             </span>
           </button>
@@ -688,21 +684,21 @@ export default function ExplorePage() {
           {/* New Plan Button */}
           <button
             onClick={() => setShowCreateForm(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-xs"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-[#BB6C43]/20"
           >
             <Plus size={15} />
             <span className="hidden sm:inline">New Plan</span>
           </button>
 
           {/* User & Logout */}
-          <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-            <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
+          <div className="flex items-center gap-2 pl-2 border-l border-[#4A413C]/10">
+            <div className="w-8 h-8 rounded-full bg-[#BB6C43] text-white font-bold text-xs flex items-center justify-center shadow-xs">
               {initials}
             </div>
             <button
               onClick={logout}
               title="Logout"
-              className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              className="p-2 text-[#4A413C]/40 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
             >
               <LogOut size={16} />
             </button>
@@ -714,22 +710,22 @@ export default function ExplorePage() {
       <div className="flex flex-1 overflow-hidden relative">
         {/* Left Sidebar */}
         <aside
-          className={`flex flex-col bg-white border-r border-slate-200 flex-shrink-0 transition-all duration-300 ease-in-out z-20 ${
+          className={`flex flex-col bg-white border-r border-[#4A413C]/10 flex-shrink-0 transition-all duration-300 ease-in-out z-20 ${
             sidebarOpen ? 'w-full sm:w-80 md:w-96 opacity-100' : 'w-0 opacity-0 overflow-hidden'
           }`}
         >
           {/* Filters Section */}
-          <div className="p-3.5 border-b border-slate-100 space-y-2.5 flex-shrink-0">
+          <div className="p-3.5 border-b border-[#4A413C]/10 space-y-2.5 flex-shrink-0">
             {/* Time Filter Pills */}
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <div className="flex items-center gap-1 bg-[#EBEFEE] p-1 rounded-xl">
               {FILTERS.map((f) => (
                 <button
                   key={f.id}
                   onClick={() => setActiveTimeFilter(f.id)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all text-center ${
                     activeTimeFilter === f.id
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-[#BB6C43] shadow-xs'
+                      : 'text-[#4A413C]/70 hover:text-[#4A413C]'
                   }`}
                 >
                   {f.label}
@@ -743,8 +739,8 @@ export default function ExplorePage() {
                 onClick={() => setSelectedCategory('all')}
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedCategory === 'all'
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#BB6C43] text-white shadow-xs'
+                    : 'bg-[#EBEFEE] text-[#4A413C] hover:bg-[#EBEFEE]/80'
                 }`}
               >
                 All
@@ -758,8 +754,8 @@ export default function ExplorePage() {
                     onClick={() => setSelectedCategory(isSelected ? 'all' : cat.id)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                       isSelected
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-[#BB6C43] text-white shadow-xs'
+                        : 'bg-[#EBEFEE] text-[#4A413C] hover:bg-[#EBEFEE]/80'
                     }`}
                   >
                     <Icon size={12} />
@@ -771,46 +767,46 @@ export default function ExplorePage() {
           </div>
 
           {/* Subheader: Meetup Count */}
-          <div className="px-4 py-2 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between text-xs text-slate-500 flex-shrink-0">
+          <div className="px-4 py-2 border-b border-[#4A413C]/10 bg-[#EBEFEE]/40 flex items-center justify-between text-xs text-[#4A413C]/70 flex-shrink-0">
             <span>
-              <strong className="text-slate-900">{filteredPlans.length}</strong> meetups in view
+              <strong className="text-[#4A413C]">{filteredPlans.length}</strong> meetups in view
             </span>
-            <span className="text-[11px] text-slate-400">Click a card to highlight</span>
+            <span className="text-[11px] text-[#4A413C]/50">Click a card to highlight</span>
           </div>
 
           {/* Plan Cards Scrollable List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#4A413C]/5">
             {!userLocation && !isLoadingLocation ? (
               <div className="p-8 text-center">
-                <MapPin size={32} className="text-slate-300 mx-auto mb-3" />
-                <p className="text-sm font-semibold text-slate-800 mb-1">Location Required</p>
-                <p className="text-xs text-slate-500 mb-4">
+                <MapPin size={32} className="text-[#4A413C]/30 mx-auto mb-3" />
+                <p className="text-sm font-semibold text-[#4A413C] mb-1">Location Required</p>
+                <p className="text-xs text-[#4A413C]/60 mb-4">
                   Enable location to find meetups near you
                 </p>
                 <button
                   onClick={requestLocation}
-                  className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition-colors"
+                  className="px-4 py-2 bg-[#BB6C43] hover:bg-[#a65d37] text-white text-xs font-bold rounded-xl transition-colors shadow-md shadow-[#BB6C43]/20"
                 >
                   Enable GPS Location
                 </button>
               </div>
             ) : isLoadingPlans ? (
               <div className="p-8 text-center">
-                <Loader2 size={24} className="text-blue-600 animate-spin mx-auto mb-2" />
-                <p className="text-xs font-medium text-slate-500">Scanning for meetups…</p>
+                <Loader2 size={24} className="text-[#BB6C43] animate-spin mx-auto mb-2" />
+                <p className="text-xs font-medium text-[#4A413C]/60">Scanning for meetups…</p>
               </div>
             ) : filteredPlans.length === 0 ? (
               <div className="p-8 text-center">
-                <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 bg-[#EBEFEE] text-[#BB6C43] rounded-2xl flex items-center justify-center mx-auto mb-3">
                   <Compass size={24} />
                 </div>
-                <h4 className="text-sm font-bold text-slate-900 mb-1">No meetups match filters</h4>
-                <p className="text-xs text-slate-500 mb-4">
+                <h4 className="text-sm font-bold text-[#4A413C] mb-1">No meetups match filters</h4>
+                <p className="text-xs text-[#4A413C]/60 mb-4">
                   Click anywhere on the map or pick a nearby cafe to host the first plan!
                 </p>
                 <button
                   onClick={() => setShowCreateForm(true)}
-                  className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#BB6C43] hover:bg-[#a65d37] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-md shadow-[#BB6C43]/20"
                 >
                   <Plus size={14} />
                   Host a Meetup
@@ -842,8 +838,8 @@ export default function ExplorePage() {
           <div ref={mapContainerRef} className="w-full h-full" />
 
           {/* FLOATING TOOLBAR 1: Activity Venues Discovery Pills (Cafes, Restaurants, Parks) */}
-          <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1.5 rounded-2xl shadow-lg border border-slate-200">
-            <span className="text-[11px] font-bold text-slate-500 px-1 hidden md:inline">
+          <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1.5 rounded-2xl shadow-lg border border-[#4A413C]/10">
+            <span className="text-[11px] font-bold text-[#4A413C]/60 px-1 hidden md:inline">
               Spotlight:
             </span>
             {VENUE_FILTERS.map((vf) => {
@@ -855,11 +851,11 @@ export default function ExplorePage() {
                   onClick={() => handleToggleVenueType(vf.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
+                      ? 'bg-[#BB6C43] text-white shadow-xs'
+                      : 'bg-[#EBEFEE] hover:bg-[#EBEFEE]/80 text-[#4A413C]'
                   }`}
                 >
-                  <Icon size={13} className={isActive ? 'text-blue-300' : 'text-slate-600'} />
+                  <Icon size={13} className={isActive ? 'text-white' : 'text-[#4A413C]'} />
                   <span>{vf.label}</span>
                   {isActive && isLoadingVenues && (
                     <Loader2 size={11} className="animate-spin text-white" />
@@ -875,23 +871,23 @@ export default function ExplorePage() {
             <div className="relative">
               <button
                 onClick={() => setShowStyleMenu((v) => !v)}
-                className="flex items-center gap-1.5 px-3 py-2 bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-[#4A413C]/10 text-xs font-bold text-[#4A413C] hover:bg-[#EBEFEE] transition-colors"
                 title="Change Map Style"
               >
-                <Layers size={14} className="text-slate-600" />
+                <Layers size={14} className="text-[#4A413C]/70" />
                 <span className="capitalize hidden sm:inline">{currentStyle}</span>
               </button>
 
               {showStyleMenu && (
-                <div className="absolute right-0 top-full mt-1.5 w-44 bg-white rounded-xl shadow-2xl border border-slate-200 p-1.5 z-30 divide-y divide-slate-100">
+                <div className="absolute right-0 top-full mt-1.5 w-44 bg-white rounded-xl shadow-2xl border border-[#4A413C]/10 p-1.5 z-30 divide-y divide-[#4A413C]/5">
                   {MAP_STYLES.map((style) => (
                     <button
                       key={style.id}
                       onClick={() => handleStyleChange(style)}
                       className={`w-full px-3 py-2 text-xs font-semibold rounded-lg text-left flex items-center justify-between transition-colors ${
                         currentStyle === style.id
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-[#BB6C43] text-white'
+                          : 'text-[#4A413C] hover:bg-[#EBEFEE]'
                       }`}
                     >
                       <span>{style.name}</span>
@@ -905,17 +901,17 @@ export default function ExplorePage() {
             {/* Recenter / GPS Button */}
             <button
               onClick={handleRecenter}
-              className="w-10 h-10 bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
+              className="w-10 h-10 bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-[#4A413C]/10 flex items-center justify-center hover:bg-[#EBEFEE] transition-colors"
               title="Locate Me"
             >
-              <Navigation size={17} className="text-blue-600" />
+              <Navigation size={17} className="text-[#BB6C43]" />
             </button>
           </div>
 
           {/* Quick Map Click Helper Pill at Bottom Center */}
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-            <div className="bg-slate-900/90 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 border border-white/10">
-              <Sparkles size={14} className="text-blue-400" />
+            <div className="bg-[#4A413C]/95 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 border border-white/10">
+              <Sparkles size={14} className="text-[#BB6C43]" />
               <span>Click any cafe, restaurant, or spot on the map to host a plan</span>
             </div>
           </div>

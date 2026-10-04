@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#EBEFEE] text-[#4A413C]">
       {/* Navigation */}
       <Navigation />
 

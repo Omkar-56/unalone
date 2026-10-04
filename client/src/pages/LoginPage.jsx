@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, Check } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, Check, Map } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -24,8 +24,6 @@ export default function LoginPage() {
 
     if (result.success) {
       setSuccess('Login successful! Redirecting...');
-
-      // Redirect to home/dashboard after successful login
       setTimeout(() => {
         navigate('/home');
       }, 1000);
@@ -37,43 +35,48 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#EBEFEE] flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Logo and Header */}
-        <div className="text-center mb-4">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-900 rounded-2xl mb-4 shadow-lg shadow-indigo-200">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
+        <div className="text-center mb-6">
+          <div
+            onClick={() => navigate('/')}
+            className="inline-flex items-center justify-center w-14 h-14 bg-[#BB6C43] rounded-2xl mb-3 shadow-lg shadow-[#BB6C43]/25 cursor-pointer hover:scale-105 transition-transform"
+          >
+            <Map size={24} className="text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome back</h1>
-          <p className="text-gray-600">Sign in to continue your journey</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#4A413C] mb-1 tracking-tight">
+            Welcome back to Unalone
+          </h1>
+          <p className="text-sm text-[#4A413C]/70">Sign in to find spontaneous meetups near you</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 border border-gray-100">
-
+        <div className="bg-white rounded-3xl shadow-xl shadow-[#4A413C]/5 p-7 sm:p-8 border border-[#4A413C]/10">
           {/* Success Message */}
           {success && (
-            <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-xl flex items-center gap-2">
-              <Check className="h-5 w-5 text-green-600" />
-              <p className="text-sm text-green-700 font-medium">{success}</p>
+            <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2">
+              <Check className="h-5 w-5 text-emerald-600" />
+              <p className="text-sm text-emerald-700 font-semibold">{success}</p>
             </div>
           )}
 
           {/* Error Message */}
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl">
-              <p className="text-sm text-red-700 font-medium">{error}</p>
+            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl">
+              <p className="text-sm text-rose-700 font-semibold">{error}</p>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Input */}
             <div>
+              <label className="block text-xs font-bold text-[#4A413C] uppercase tracking-wider mb-1.5">
+                Email
+              </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                  <Mail className="h-4 w-4 text-[#4A413C]/40" />
                 </div>
                 <input
                   id="email"
@@ -84,17 +87,20 @@ export default function LoginPage() {
                     setError('');
                   }}
                   required
-                  className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400"
-                  placeholder="Email Address"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#EBEFEE]/50 border border-[#4A413C]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#BB6C43] focus:bg-white transition-all text-sm text-[#4A413C] placeholder-[#4A413C]/40"
+                  placeholder="name@example.com"
                 />
               </div>
             </div>
 
             {/* Password Input */}
             <div>
+              <label className="block text-xs font-bold text-[#4A413C] uppercase tracking-wider mb-1.5">
+                Password
+              </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                  <Lock className="h-4 w-4 text-[#4A413C]/40" />
                 </div>
                 <input
                   id="password"
@@ -105,48 +111,38 @@ export default function LoginPage() {
                     setError('');
                   }}
                   required
-                  className="w-full pl-12 pr-12 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-400"
-                  placeholder="Password"
+                  className="w-full pl-10 pr-10 py-2.5 bg-[#EBEFEE]/50 border border-[#4A413C]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#BB6C43] focus:bg-white transition-all text-sm text-[#4A413C] placeholder-[#4A413C]/40"
+                  placeholder="Enter your password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600 transition-colors" />
+                    <EyeOff className="h-4 w-4 text-[#4A413C]/50 hover:text-[#4A413C] transition-colors" />
                   ) : (
-                    <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600 transition-colors" />
+                    <Eye className="h-4 w-4 text-[#4A413C]/50 hover:text-[#4A413C] transition-colors" />
                   )}
                 </button>
               </div>
-            </div>
-
-            {/* Forgot Password */}
-            <div className="flex items-center justify-end">
-              <button
-                type="button"
-                className="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
-              >
-                Forgot password?
-              </button>
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-slate-900 text-white font-semibold py-3.5 rounded-xl hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-200 shadow-lg shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full mt-2 bg-[#BB6C43] hover:bg-[#a65d37] text-white font-bold py-3 rounded-xl transition-all shadow-md shadow-[#BB6C43]/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm"
             >
               {isLoading ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Signing in...
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Signing in...</span>
                 </>
               ) : (
                 <>
-                  Sign in
-                  <ArrowRight className="h-5 w-5" />
+                  <span>Sign In</span>
+                  <ArrowRight size={15} />
                 </>
               )}
             </button>
@@ -154,13 +150,13 @@ export default function LoginPage() {
         </div>
 
         {/* Sign Up Link */}
-        <p className="text-center mt-6 text-gray-600">
+        <p className="text-center mt-5 text-sm text-[#4A413C]/70">
           Don't have an account?{' '}
           <button
-            onClick={() => navigate("/register")}
-            className="font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+            onClick={() => navigate('/register')}
+            className="text-[#BB6C43] hover:text-[#a65d37] font-bold hover:underline"
           >
-            Sign up
+            Create account
           </button>
         </p>
       </div>

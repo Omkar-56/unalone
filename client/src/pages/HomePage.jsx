@@ -229,7 +229,7 @@ export default function HomePage() {
     : 'U';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
+    <div className="min-h-screen bg-[#EBEFEE] text-[#4A413C] pb-16">
       {/* Toast Notification */}
       {notification && (
         <div className="fixed top-20 right-4 z-50 animate-bounce sm:animate-none">
@@ -251,7 +251,7 @@ export default function HomePage() {
       )}
 
       {/* Navigation Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#4A413C]/10 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo & Brand */}
@@ -260,27 +260,27 @@ export default function HomePage() {
                 onClick={() => navigate('/home')}
                 className="flex items-center gap-2.5 cursor-pointer group"
               >
-                <div className="w-9 h-9 bg-slate-900 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 bg-[#BB6C43] rounded-xl flex items-center justify-center shadow-md shadow-[#BB6C43]/20 group-hover:scale-105 transition-transform">
                   <Map size={18} className="text-white" />
                 </div>
-                <span className="font-bold text-lg text-slate-900 tracking-tight">Unalone</span>
+                <span className="font-bold text-lg text-[#4A413C] tracking-tight">Unalone</span>
               </div>
 
               {/* Navigation Links */}
               <nav className="hidden md:flex items-center gap-1.5">
                 <button
                   onClick={() => navigate('/home')}
-                  className="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-900"
+                  className="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-[#EBEFEE] text-[#BB6C43]"
                 >
                   Dashboard
                 </button>
                 <button
                   onClick={() => navigate('/explore')}
-                  className="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg text-sm font-medium text-[#4A413C]/70 hover:text-[#BB6C43] hover:bg-[#EBEFEE]/50 transition-colors flex items-center gap-1.5"
                 >
                   <Compass size={15} />
                   Explore Map
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#BB6C43] animate-pulse" />
                 </button>
               </nav>
             </div>
@@ -289,7 +289,7 @@ export default function HomePage() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setShowCreateForm(true)}
-                className="hidden sm:flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 transition-all shadow-xs hover:shadow"
+                className="hidden sm:flex items-center gap-1.5 px-4 py-2 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl text-sm font-semibold transition-all shadow-md shadow-[#BB6C43]/20"
               >
                 <Plus size={16} />
                 <span>Host Meetup</span>
@@ -297,29 +297,29 @@ export default function HomePage() {
 
               <button
                 onClick={() => navigate('/explore')}
-                className="flex sm:hidden items-center justify-center w-9 h-9 bg-slate-900 text-white rounded-xl"
+                className="flex sm:hidden items-center justify-center w-9 h-9 bg-[#BB6C43] text-white rounded-xl shadow-xs"
                 title="Explore Map"
               >
                 <Compass size={18} />
               </button>
 
               {/* User profile pill */}
-              <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-                <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              <div className="flex items-center gap-2.5 pl-2 border-l border-[#4A413C]/10">
+                <div className="w-8 h-8 rounded-full bg-[#BB6C43] text-white font-bold text-xs flex items-center justify-center shadow-xs">
                   {initials}
                 </div>
                 <div className="hidden lg:block text-left">
-                  <p className="text-xs font-bold text-slate-900 leading-tight truncate max-w-[120px]">
+                  <p className="text-xs font-bold text-[#4A413C] leading-tight truncate max-w-[120px]">
                     {user?.name || 'Explorer'}
                   </p>
-                  <p className="text-[10px] text-slate-500 truncate max-w-[120px]">
+                  <p className="text-[10px] text-[#4A413C]/60 truncate max-w-[120px]">
                     {user?.email}
                   </p>
                 </div>
                 <button
                   onClick={logout}
                   title="Logout"
-                  className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  className="p-2 text-[#4A413C]/40 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                 >
                   <LogOut size={16} />
                 </button>
@@ -332,26 +332,26 @@ export default function HomePage() {
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Welcome Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10 mb-8 relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-blue-500/20 to-transparent pointer-events-none" />
+        <div className="bg-[#4A413C] rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-[#4A413C]/15 mb-8 relative overflow-hidden border border-white/5">
+          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-[#BB6C43]/30 to-transparent pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-blue-200">
-                <Sparkles size={13} className="text-blue-300" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-[#EBEFEE]">
+                <Sparkles size={13} className="text-[#BB6C43]" />
                 Live Real-Time Meetups
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 {getGreeting()}, {user?.name?.split(' ')[0] || 'there'}!
               </h1>
-              <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
+              <p className="text-sm text-[#EBEFEE]/80 max-w-xl leading-relaxed">
                 Connect locally for coffee, outdoor runs, study sessions, or dinners. See what is
                 happening around you or start your own meetup.
               </p>
 
               {/* Location Badge */}
-              <div className="pt-2 flex items-center gap-2 text-xs text-slate-300">
-                <MapPin size={14} className="text-blue-400 flex-shrink-0" />
+              <div className="pt-2 flex items-center gap-2 text-xs text-[#EBEFEE]/70">
+                <MapPin size={14} className="text-[#BB6C43] flex-shrink-0" />
                 {isLoadingLocation ? (
                   <span className="flex items-center gap-1.5">
                     <Loader2 size={12} className="animate-spin" /> Detecting location...
@@ -363,7 +363,7 @@ export default function HomePage() {
                 ) : (
                   <button
                     onClick={requestLocation}
-                    className="underline text-blue-300 hover:text-blue-200 font-medium"
+                    className="underline text-[#BB6C43] hover:text-[#d48157] font-medium"
                   >
                     Enable GPS to find nearest meetups
                   </button>
@@ -375,7 +375,7 @@ export default function HomePage() {
             <div className="flex flex-wrap sm:flex-nowrap gap-3">
               <button
                 onClick={() => navigate('/explore')}
-                className="flex-1 sm:flex-none px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 group"
+                className="flex-1 sm:flex-none px-5 py-3 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-md shadow-[#BB6C43]/25 flex items-center justify-center gap-2 group"
               >
                 <Compass size={16} />
                 Explore Map
@@ -394,91 +394,91 @@ export default function HomePage() {
 
         {/* Real Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
-          <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-sm transition-shadow">
+          <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#4A413C]/10 shadow-xs hover:shadow-sm hover:border-[#BB6C43]/30 transition-all">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500">Active Plans</span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <span className="text-xs font-semibold text-[#4A413C]/70">Active Plans</span>
+              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#BB6C43] flex items-center justify-center">
                 <Calendar size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">
               {isLoadingDashboard ? (
-                <Loader2 size={20} className="animate-spin text-slate-400" />
+                <Loader2 size={20} className="animate-spin text-[#4A413C]/40" />
               ) : (
                 dashboardData.stats?.activeCreated || 0
               )}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Meetups hosted by you</p>
+            <p className="text-[11px] text-[#4A413C]/60 mt-1">Meetups hosted by you</p>
           </div>
 
-          <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-sm transition-shadow">
+          <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#4A413C]/10 shadow-xs hover:shadow-sm hover:border-[#BB6C43]/30 transition-all">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500">Meetups Joined</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <span className="text-xs font-semibold text-[#4A413C]/70">Meetups Joined</span>
+              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#4A413C] flex items-center justify-center">
                 <UserCheck size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">
               {isLoadingDashboard ? (
-                <Loader2 size={20} className="animate-spin text-slate-400" />
+                <Loader2 size={20} className="animate-spin text-[#4A413C]/40" />
               ) : (
                 dashboardData.stats?.activeJoined || 0
               )}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Upcoming attendances</p>
+            <p className="text-[11px] text-[#4A413C]/60 mt-1">Upcoming attendances</p>
           </div>
 
-          <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-sm transition-shadow">
+          <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#4A413C]/10 shadow-xs hover:shadow-sm hover:border-[#BB6C43]/30 transition-all">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500">Connections</span>
-              <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <span className="text-xs font-semibold text-[#4A413C]/70">Connections</span>
+              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#BB6C43] flex items-center justify-center">
                 <Users size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">
               {isLoadingDashboard ? (
-                <Loader2 size={20} className="animate-spin text-slate-400" />
+                <Loader2 size={20} className="animate-spin text-[#4A413C]/40" />
               ) : (
                 dashboardData.stats?.connections || 0
               )}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">People met in meetups</p>
+            <p className="text-[11px] text-[#4A413C]/60 mt-1">People met in meetups</p>
           </div>
 
-          <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-sm transition-shadow">
+          <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#4A413C]/10 shadow-xs hover:shadow-sm hover:border-[#BB6C43]/30 transition-all">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500">Nearby Right Now</span>
-              <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <span className="text-xs font-semibold text-[#4A413C]/70">Nearby Right Now</span>
+              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#4A413C] flex items-center justify-center">
                 <Compass size={16} />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">
               {isLoadingNearby ? (
-                <Loader2 size={20} className="animate-spin text-slate-400" />
+                <Loader2 size={20} className="animate-spin text-[#4A413C]/40" />
               ) : (
                 nearbyPlans.length
               )}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Within your current radius</p>
+            <p className="text-[11px] text-[#4A413C]/60 mt-1">Within your current radius</p>
           </div>
         </div>
 
         {/* Section Tabs & Search Filter */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#4A413C]/10 shadow-xs overflow-hidden">
           {/* Top Bar inside Card */}
-          <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 border-b border-[#4A413C]/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Tabs */}
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <div className="flex items-center gap-1.5 bg-[#EBEFEE] p-1 rounded-xl">
               <button
                 onClick={() => setActiveTab('nearby')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                   activeTab === 'nearby'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#BB6C43] shadow-xs'
+                    : 'text-[#4A413C]/70 hover:text-[#4A413C]'
                 }`}
               >
                 <span>Happening Nearby</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 font-bold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#EBEFEE] text-[#4A413C] font-bold">
                   {nearbyPlans.length}
                 </span>
               </button>
@@ -487,12 +487,12 @@ export default function HomePage() {
                 onClick={() => setActiveTab('hosted')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                   activeTab === 'hosted'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#BB6C43] shadow-xs'
+                    : 'text-[#4A413C]/70 hover:text-[#4A413C]'
                 }`}
               >
                 <span>Hosted by Me</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 font-bold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#EBEFEE] text-[#4A413C] font-bold">
                   {dashboardData.createdPlans?.length || 0}
                 </span>
               </button>
@@ -501,12 +501,12 @@ export default function HomePage() {
                 onClick={() => setActiveTab('joined')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                   activeTab === 'joined'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#BB6C43] shadow-xs'
+                    : 'text-[#4A413C]/70 hover:text-[#4A413C]'
                 }`}
               >
                 <span>Joined Meetups</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 font-bold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#EBEFEE] text-[#4A413C] font-bold">
                   {dashboardData.joinedPlans?.length || 0}
                 </span>
               </button>
@@ -515,13 +515,13 @@ export default function HomePage() {
             {/* Search Input & Refresh Button */}
             <div className="flex items-center gap-2">
               <div className="relative flex-1 sm:w-64">
-                <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-2.5 text-[#4A413C]/40" />
                 <input
                   type="text"
                   placeholder="Filter by title, place, category..."
                   value={searchFilter}
                   onChange={e => setSearchFilter(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                  className="w-full pl-9 pr-3 py-1.5 bg-[#EBEFEE]/50 border border-[#4A413C]/15 rounded-xl text-xs text-[#4A413C] placeholder-[#4A413C]/40 focus:outline-none focus:ring-2 focus:ring-[#BB6C43]"
                 />
               </div>
 
@@ -531,7 +531,7 @@ export default function HomePage() {
                   if (userLocation) fetchNearby();
                 }}
                 title="Refresh Data"
-                className="p-2 border border-slate-200 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+                className="p-2 border border-[#4A413C]/15 rounded-xl text-[#4A413C]/60 hover:text-[#BB6C43] hover:bg-[#EBEFEE] transition-colors"
               >
                 <RefreshCw size={14} />
               </button>
@@ -543,8 +543,8 @@ export default function HomePage() {
             <div className="p-4 sm:p-6">
               {isLoadingNearby ? (
                 <div className="py-16 text-center">
-                  <Loader2 size={28} className="animate-spin text-blue-600 mx-auto mb-3" />
-                  <p className="text-sm font-semibold text-slate-700">Searching plans around your area...</p>
+                  <Loader2 size={28} className="animate-spin text-[#BB6C43] mx-auto mb-3" />
+                  <p className="text-sm font-semibold text-[#4A413C]">Searching plans around your area...</p>
                 </div>
               ) : visibleNearby.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -557,23 +557,23 @@ export default function HomePage() {
                     return (
                       <div
                         key={plan.id}
-                        className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between"
+                        className="bg-white rounded-xl border border-[#4A413C]/10 p-5 shadow-xs hover:shadow-md hover:border-[#BB6C43]/40 transition-all flex flex-col justify-between"
                       >
                         <div>
                           {/* Top Row: Category, Distance & Spots */}
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#BB6C43] flex items-center justify-center">
                                 <CategoryIcon size={16} />
                               </div>
-                              <span className="text-xs font-semibold capitalize text-slate-600">
+                              <span className="text-xs font-semibold capitalize text-[#4A413C]/70">
                                 {plan.category}
                               </span>
                             </div>
 
                             <div className="flex items-center gap-1.5">
                               {plan.distance !== undefined && (
-                                <span className="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                <span className="text-[11px] font-medium text-[#4A413C]/60 bg-[#EBEFEE] px-2 py-0.5 rounded-full">
                                   {plan.distance} km away
                                 </span>
                               )}
@@ -582,7 +582,7 @@ export default function HomePage() {
                                   freeSpots <= 1
                                     ? 'bg-red-50 text-red-600'
                                     : freeSpots <= 3
-                                    ? 'bg-amber-50 text-amber-700'
+                                    ? 'bg-[#EBEFEE] text-[#BB6C43]'
                                     : 'bg-emerald-50 text-emerald-700'
                                 }`}
                               >
@@ -592,28 +592,28 @@ export default function HomePage() {
                           </div>
 
                           {/* Title & Description */}
-                          <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-1">
+                          <h3 className="font-bold text-[#4A413C] text-sm sm:text-base leading-snug mb-1">
                             {plan.title}
                           </h3>
                           {plan.description && (
-                            <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">
+                            <p className="text-xs text-[#4A413C]/70 line-clamp-2 mb-3 leading-relaxed">
                               {plan.description}
                             </p>
                           )}
 
                           {/* Location & Time */}
-                          <div className="space-y-1.5 mb-4 text-xs text-slate-600">
+                          <div className="space-y-1.5 mb-4 text-xs text-[#4A413C]/70">
                             <div className="flex items-center gap-1.5 truncate">
-                              <MapPin size={13} className="text-slate-400 flex-shrink-0" />
+                              <MapPin size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span className="truncate">
                                 {plan.location?.placeName || 'Location'}
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <Clock size={13} className="text-slate-400 flex-shrink-0" />
+                              <Clock size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span>{formatRelativeTime(plan.datetime)}</span>
-                              <span className="text-slate-400">•</span>
-                              <span className="text-slate-500">
+                              <span className="text-[#4A413C]/40">•</span>
+                              <span className="text-[#4A413C]/60">
                                 {new Date(plan.datetime).toLocaleDateString([], {
                                   month: 'short',
                                   day: 'numeric',
@@ -626,12 +626,12 @@ export default function HomePage() {
                         </div>
 
                         {/* Card Footer: Creator info & Actions */}
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-3 border-t border-[#4A413C]/10 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">
+                            <div className="w-6 h-6 rounded-full bg-[#4A413C] text-white font-bold text-[10px] flex items-center justify-center">
                               {plan.creator?.initials || 'U'}
                             </div>
-                            <span className="text-xs font-medium text-slate-700 truncate max-w-[100px]">
+                            <span className="text-xs font-medium text-[#4A413C]/80 truncate max-w-[100px]">
                               {isOwn ? 'You' : plan.creator?.name || 'Local'}
                             </span>
                           </div>
@@ -639,20 +639,20 @@ export default function HomePage() {
                           <div className="flex items-center gap-1.5">
                             <button
                               onClick={() => navigate('/explore')}
-                              className="px-2.5 py-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium rounded-lg hover:bg-slate-100 transition-colors"
+                              className="px-2.5 py-1.5 text-xs text-[#4A413C]/70 hover:text-[#BB6C43] font-medium rounded-lg hover:bg-[#EBEFEE] transition-colors"
                             >
                               Map
                             </button>
 
                             {isOwn ? (
-                              <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg">
+                              <span className="text-xs font-semibold px-2.5 py-1 bg-[#EBEFEE] text-[#BB6C43] rounded-lg border border-[#BB6C43]/20">
                                 Your Plan
                               </span>
                             ) : plan.hasJoined ? (
                               <button
                                 onClick={() => handleLeavePlan(plan.id)}
                                 disabled={actionLoadingId === plan.id}
-                                className="px-3 py-1.5 text-xs bg-slate-100 hover:bg-red-50 hover:text-red-600 font-semibold text-slate-700 rounded-lg transition-colors flex items-center gap-1"
+                                className="px-3 py-1.5 text-xs bg-[#EBEFEE] hover:bg-rose-50 hover:text-rose-600 font-semibold text-[#4A413C] rounded-lg transition-colors flex items-center gap-1"
                               >
                                 {actionLoadingId === plan.id ? (
                                   <Loader2 size={12} className="animate-spin" />
@@ -664,7 +664,7 @@ export default function HomePage() {
                               <button
                                 onClick={() => handleJoinPlan(plan.id)}
                                 disabled={actionLoadingId === plan.id || freeSpots <= 0}
-                                className="px-3 py-1.5 text-xs bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white font-semibold rounded-lg transition-colors flex items-center gap-1"
+                                className="px-3 py-1.5 text-xs bg-[#BB6C43] hover:bg-[#a65d37] disabled:bg-slate-300 text-white font-semibold rounded-lg transition-colors flex items-center gap-1 shadow-xs"
                               >
                                 {actionLoadingId === plan.id ? (
                                   <Loader2 size={12} className="animate-spin" />
@@ -681,19 +681,19 @@ export default function HomePage() {
                 </div>
               ) : (
                 <div className="py-16 text-center max-w-md mx-auto">
-                  <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <div className="w-14 h-14 bg-[#EBEFEE] text-[#BB6C43] rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Compass size={28} />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
+                  <h3 className="text-base font-bold text-[#4A413C] mb-1">
                     No meetups nearby right now
                   </h3>
-                  <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                  <p className="text-xs text-[#4A413C]/70 mb-5 leading-relaxed">
                     Be the first to create a spontaneous plan in your neighborhood! You can host a
                     coffee chat, run, or co-work session.
                   </p>
                   <button
                     onClick={() => setShowCreateForm(true)}
-                    className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                    className="px-5 py-2.5 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-2 shadow-md shadow-[#BB6C43]/20"
                   >
                     <Plus size={14} />
                     Host the First Meetup
@@ -708,8 +708,8 @@ export default function HomePage() {
             <div className="p-4 sm:p-6">
               {isLoadingDashboard ? (
                 <div className="py-16 text-center">
-                  <Loader2 size={28} className="animate-spin text-blue-600 mx-auto mb-3" />
-                  <p className="text-sm font-semibold text-slate-700">Loading your plans...</p>
+                  <Loader2 size={28} className="animate-spin text-[#BB6C43] mx-auto mb-3" />
+                  <p className="text-sm font-semibold text-[#4A413C]">Loading your plans...</p>
                 </div>
               ) : visibleHosted.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -721,15 +721,15 @@ export default function HomePage() {
                     return (
                       <div
                         key={plan.id}
-                        className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between"
+                        className="bg-white rounded-xl border border-[#4A413C]/10 p-5 shadow-xs flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#BB6C43] flex items-center justify-center">
                                 <CategoryIcon size={16} />
                               </div>
-                              <span className="text-xs font-semibold capitalize text-slate-600">
+                              <span className="text-xs font-semibold capitalize text-[#4A413C]/70">
                                 {plan.category}
                               </span>
                             </div>
@@ -737,7 +737,7 @@ export default function HomePage() {
                             <span
                               className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                                 isUpcoming
-                                  ? 'bg-blue-50 text-blue-700'
+                                  ? 'bg-[#EBEFEE] text-[#BB6C43]'
                                   : 'bg-slate-100 text-slate-500'
                               }`}
                             >
@@ -745,24 +745,24 @@ export default function HomePage() {
                             </span>
                           </div>
 
-                          <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-1">
+                          <h3 className="font-bold text-[#4A413C] text-sm sm:text-base leading-snug mb-1">
                             {plan.title}
                           </h3>
                           {plan.description && (
-                            <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">
+                            <p className="text-xs text-[#4A413C]/70 line-clamp-2 mb-3 leading-relaxed">
                               {plan.description}
                             </p>
                           )}
 
-                          <div className="space-y-1.5 mb-4 text-xs text-slate-600">
+                          <div className="space-y-1.5 mb-4 text-xs text-[#4A413C]/70">
                             <div className="flex items-center gap-1.5 truncate">
-                              <MapPin size={13} className="text-slate-400 flex-shrink-0" />
+                              <MapPin size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span className="truncate">
                                 {plan.location?.placeName || 'Location'}
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <Clock size={13} className="text-slate-400 flex-shrink-0" />
+                              <Clock size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span>
                                 {new Date(plan.datetime).toLocaleDateString([], {
                                   month: 'short',
@@ -772,8 +772,8 @@ export default function HomePage() {
                                 })}
                               </span>
                             </div>
-                            <div className="flex items-center gap-1.5 text-slate-700 font-medium">
-                              <Users size={13} className="text-blue-600 flex-shrink-0" />
+                            <div className="flex items-center gap-1.5 text-[#4A413C] font-medium">
+                              <Users size={13} className="text-[#BB6C43] flex-shrink-0" />
                               <span>
                                 {plan.participants} / {plan.maxParticipants} participants
                               </span>
@@ -781,10 +781,10 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-3 border-t border-[#4A413C]/10 flex items-center justify-between">
                           <button
                             onClick={() => navigate('/explore')}
-                            className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-1"
+                            className="px-3 py-1.5 text-xs text-[#4A413C]/70 hover:text-[#BB6C43] font-medium rounded-lg hover:bg-[#EBEFEE] transition-colors flex items-center gap-1"
                           >
                             <ExternalLink size={13} />
                             View on Map
@@ -793,7 +793,7 @@ export default function HomePage() {
                           <button
                             onClick={() => handleDeletePlan(plan.id)}
                             disabled={actionLoadingId === plan.id}
-                            className="px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 font-semibold rounded-lg transition-colors flex items-center gap-1"
+                            className="px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50 font-semibold rounded-lg transition-colors flex items-center gap-1"
                           >
                             {actionLoadingId === plan.id ? (
                               <Loader2 size={12} className="animate-spin" />
@@ -811,18 +811,18 @@ export default function HomePage() {
                 </div>
               ) : (
                 <div className="py-16 text-center max-w-md mx-auto">
-                  <div className="w-14 h-14 bg-slate-100 text-slate-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <div className="w-14 h-14 bg-[#EBEFEE] text-[#4A413C]/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Calendar size={28} />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
+                  <h3 className="text-base font-bold text-[#4A413C] mb-1">
                     You haven't hosted any plans yet
                   </h3>
-                  <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                  <p className="text-xs text-[#4A413C]/70 mb-5 leading-relaxed">
                     Have an idea for a meetup? Click below to pick a venue and invite locals.
                   </p>
                   <button
                     onClick={() => setShowCreateForm(true)}
-                    className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                    className="px-5 py-2.5 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-2 shadow-md shadow-[#BB6C43]/20"
                   >
                     <Plus size={14} />
                     Create Your First Plan
@@ -837,8 +837,8 @@ export default function HomePage() {
             <div className="p-4 sm:p-6">
               {isLoadingDashboard ? (
                 <div className="py-16 text-center">
-                  <Loader2 size={28} className="animate-spin text-blue-600 mx-auto mb-3" />
-                  <p className="text-sm font-semibold text-slate-700">Loading joined plans...</p>
+                  <Loader2 size={28} className="animate-spin text-[#BB6C43] mx-auto mb-3" />
+                  <p className="text-sm font-semibold text-[#4A413C]">Loading joined plans...</p>
                 </div>
               ) : visibleJoined.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -850,15 +850,15 @@ export default function HomePage() {
                     return (
                       <div
                         key={plan.id}
-                        className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between"
+                        className="bg-white rounded-xl border border-[#4A413C]/10 p-5 shadow-xs flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-[#EBEFEE] text-[#4A413C] flex items-center justify-center">
                                 <CategoryIcon size={16} />
                               </div>
-                              <span className="text-xs font-semibold capitalize text-slate-600">
+                              <span className="text-xs font-semibold capitalize text-[#4A413C]/70">
                                 {plan.category}
                               </span>
                             </div>
@@ -866,7 +866,7 @@ export default function HomePage() {
                             <span
                               className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                                 isUpcoming
-                                  ? 'bg-emerald-50 text-emerald-700'
+                                  ? 'bg-[#EBEFEE] text-[#BB6C43]'
                                   : 'bg-slate-100 text-slate-500'
                               }`}
                             >
@@ -874,24 +874,24 @@ export default function HomePage() {
                             </span>
                           </div>
 
-                          <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-1">
+                          <h3 className="font-bold text-[#4A413C] text-sm sm:text-base leading-snug mb-1">
                             {plan.title}
                           </h3>
                           {plan.description && (
-                            <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">
+                            <p className="text-xs text-[#4A413C]/70 line-clamp-2 mb-3 leading-relaxed">
                               {plan.description}
                             </p>
                           )}
 
-                          <div className="space-y-1.5 mb-4 text-xs text-slate-600">
+                          <div className="space-y-1.5 mb-4 text-xs text-[#4A413C]/70">
                             <div className="flex items-center gap-1.5 truncate">
-                              <MapPin size={13} className="text-slate-400 flex-shrink-0" />
+                              <MapPin size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span className="truncate">
                                 {plan.location?.placeName || 'Location'}
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <Clock size={13} className="text-slate-400 flex-shrink-0" />
+                              <Clock size={13} className="text-[#4A413C]/40 flex-shrink-0" />
                               <span>
                                 {new Date(plan.datetime).toLocaleDateString([], {
                                   month: 'short',
@@ -904,12 +904,12 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-3 border-t border-[#4A413C]/10 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">
+                            <div className="w-6 h-6 rounded-full bg-[#4A413C] text-white font-bold text-[10px] flex items-center justify-center">
                               {plan.creator?.initials || 'H'}
                             </div>
-                            <span className="text-xs font-medium text-slate-700 truncate max-w-[100px]">
+                            <span className="text-xs font-medium text-[#4A413C]/80 truncate max-w-[100px]">
                               Host: {plan.creator?.name || 'Local'}
                             </span>
                           </div>
@@ -917,14 +917,14 @@ export default function HomePage() {
                           <div className="flex items-center gap-1.5">
                             <button
                               onClick={() => navigate('/explore')}
-                              className="px-2.5 py-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium rounded-lg hover:bg-slate-100 transition-colors"
+                              className="px-2.5 py-1.5 text-xs text-[#4A413C]/70 hover:text-[#BB6C43] font-medium rounded-lg hover:bg-[#EBEFEE] transition-colors"
                             >
                               Map
                             </button>
                             <button
                               onClick={() => handleLeavePlan(plan.id)}
                               disabled={actionLoadingId === plan.id}
-                              className="px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 font-semibold rounded-lg transition-colors flex items-center gap-1"
+                              className="px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 font-semibold rounded-lg transition-colors flex items-center gap-1"
                             >
                               {actionLoadingId === plan.id ? (
                                 <Loader2 size={12} className="animate-spin" />
@@ -940,18 +940,18 @@ export default function HomePage() {
                 </div>
               ) : (
                 <div className="py-16 text-center max-w-md mx-auto">
-                  <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <div className="w-14 h-14 bg-[#EBEFEE] text-[#4A413C] rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <UserCheck size={28} />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
+                  <h3 className="text-base font-bold text-[#4A413C] mb-1">
                     No joined meetups yet
                   </h3>
-                  <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                  <p className="text-xs text-[#4A413C]/70 mb-5 leading-relaxed">
                     Browse meetups happening around you on the map or in the nearby tab.
                   </p>
                   <button
                     onClick={() => setActiveTab('nearby')}
-                    className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                    className="px-5 py-2.5 bg-[#BB6C43] hover:bg-[#a65d37] text-white rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-2 shadow-md shadow-[#BB6C43]/20"
                   >
                     <Compass size={14} />
                     Explore Nearby Plans
