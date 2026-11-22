@@ -1,7 +1,6 @@
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
 import Features from '../components/Features';
-import HowItWorks from '../components/HowItWorks';
 import Screenshots from '../components/Screenshots';
 import Footer from '../components/Footer';
 
@@ -18,9 +17,6 @@ export default function LandingPage() {
 
         {/* Features Section */}
         <Features />
-
-        {/* How It Works Section */}
-        <HowItWorks />
 
         {/* Screenshots/Demo Section */}
         <Screenshots />

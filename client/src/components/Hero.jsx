@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, MapPin, Zap } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -10,11 +10,6 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
           {/* Left Content */}
           <div className="space-y-4 sm:space-y-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-[#4A413C]/10 rounded-full shadow-2xs">
-              <Zap size={14} className="text-[#BB6C43]" />
-              <span className="text-xs font-semibold text-[#4A413C]">Live Meetups Near You</span>
-            </div>
-
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#4A413C] leading-tight tracking-tight">
               Meet People Near You,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BB6C43] via-[#A65D37] to-[#8A4B2B]">
@@ -37,29 +32,13 @@ export default function Hero() {
               </button>
               <button
                 onClick={() => {
-                  const el = document.getElementById('how-it-works');
+                  const el = document.getElementById('features');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className="px-6 py-3 border border-[#4A413C]/20 text-[#4A413C] bg-white/60 rounded-xl font-semibold hover:bg-white hover:border-[#BB6C43]/40 transition-colors text-sm sm:text-base"
               >
-                How It Works
+                Learn More
               </button>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-5 border-t border-[#4A413C]/10">
-              <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">500+</p>
-                <p className="text-xs sm:text-sm text-[#4A413C]/60">Active Plans</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">2K+</p>
-                <p className="text-xs sm:text-sm text-[#4A413C]/60">Members</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#4A413C]">50+</p>
-                <p className="text-xs sm:text-sm text-[#4A413C]/60">Neighborhoods</p>
-              </div>
             </div>
           </div>
 
