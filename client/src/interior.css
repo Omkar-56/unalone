@@ -1,0 +1,88 @@
+.ua-interior {
+  --ink:#17151a;
+  --paper:#f6f5ef;
+  --pink:#ff68ce;
+  --lime:#d4ff56;
+  --rule:1px solid var(--ink);
+  --grid:linear-gradient(#17151a12 1px,transparent 1px),linear-gradient(90deg,#17151a12 1px,transparent 1px);
+  color:var(--ink);
+  background-color:var(--paper);
+}
+.ua-interior ::selection {color:var(--ink);background:var(--pink)}
+.ua-interior :focus-visible {outline:3px solid #90216c;outline-offset:3px}
+.ua-interior .ua-action {background:var(--pink);color:var(--ink);border:var(--rule);border-radius:8px;box-shadow:2px 2px var(--ink);transition:background .18s,transform .18s,box-shadow .18s}
+.ua-interior .ua-action:hover:enabled {background:#ff8eda;transform:translateY(-1px);box-shadow:2px 3px var(--ink)}
+.ua-interior .ua-action:active:enabled {transform:translate(1px,1px);box-shadow:none}
+.account-page {min-height:100svh;background-image:var(--grid);background-size:52px 52px}
+.account-nav {height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:var(--rule);background:var(--paper)}
+.account-nav>a:last-child {display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.account-nav>a:last-child:hover {text-decoration:underline;text-underline-offset:4px}
+.account-layout {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,8vw,140px);align-items:center;width:min(88%,1140px);min-height:calc(100svh - 72px);margin:auto;padding:64px 0}
+.club-pass {position:relative;isolation:isolate;aspect-ratio:1.28;transform:rotate(-7deg);border:2px solid var(--ink);display:flex;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 28% 84%,#8cdae3,transparent 49%),linear-gradient(145deg,#c9c3dc,#f4eff6 40%,#c5b7d7 65%,#faace4);box-shadow:6px 8px var(--ink)}
+.club-pass-join {background:radial-gradient(ellipse at 28% 84%,#ffb7e8,transparent 49%),linear-gradient(145deg,#ddd7f5,#f6e9f3 40%,#bde2d2 65%,#dbff8d)}
+.pass-lettering {align-self:end;margin:6%;font:1000 clamp(65px,7.7vw,114px)/.79 "Arial Black",Impact,sans-serif;letter-spacing:-.08em}
+.pass-lettering i {font-family:inherit}
+.pass-sheen {position:absolute;z-index:-1;top:7%;right:19%;width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(152deg,#9593a5,#fff 22%,#9894a6 43%,#56576b 50%,#e4eaf1 65%,#bbb0ca 78%,#fff);border:2px solid #e9e6f1;box-shadow:2px 4px 1px #5c546a;transform:rotate(16deg);transition:transform .6s}
+.pass-sheen svg {width:68%;height:68%}
+.club-pass:hover .pass-sheen {transform:rotate(-8deg)}
+.pass-stub {position:absolute;inset:0 0 0 auto;width:15%;border-left:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 0;background:#fff5}
+.pass-stub span {writing-mode:vertical-rl;font-size:clamp(22px,3vw,44px);font-weight:900;letter-spacing:-.08em}
+.pass-stub b {width:56%;height:28%;background:repeating-linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px)}
+.account-form {padding:clamp(24px,3vw,44px);background:var(--paper);border:var(--rule);box-shadow:4px 4px var(--ink);border-radius:10px}
+.account-form h1,.dashboard-poster h1,.map-list-title,.plan-dialog h2 {font-family:"Arial Black",Inter,sans-serif;font-weight:950;letter-spacing:-.065em;line-height:1.02}
+.account-form h1 {font-size:clamp(36px,4vw,58px)}
+.account-form h1+p {font-size:15px;line-height:1.55;margin:12px 0 26px}
+.account-form label {display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+.account-form input:not([type=checkbox]) {width:100%;border:1px solid #706875;border-radius:5px;background:#fffefa;padding:11px 12px;color:var(--ink);font-size:16px;font-weight:450}
+.account-form label input:not([type=checkbox]) {display:block;margin-top:6px}
+.account-password {position:relative}
+.account-password input {padding-right:48px!important}
+.account-password button {position:absolute;inset:0 0 0 auto;width:44px;display:grid;place-items:center}
+.account-form .ua-primary {width:100%;margin-top:22px;justify-content:space-between}
+.account-form button:disabled {opacity:.55;cursor:not-allowed;transform:none}
+.account-form .account-agree {display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5}
+.account-agree input {width:17px;height:17px;flex:none;margin-top:2px;accent-color:#90216c}
+.pass-strength {display:flex;align-items:center;gap:10px;font-size:12px;margin-top:8px}
+.account-error {color:#912141;margin-top:14px;font-size:14px}
+.plan-dashboard {background-image:var(--grid);background-size:48px 48px}
+.ua-interior header {background-color:var(--paper);border-bottom:var(--rule)}
+.dashboard-poster {position:relative;isolation:isolate;overflow:hidden;border:var(--rule);border-radius:9px;background:#e1d5f0;padding:clamp(24px,4vw,56px);box-shadow:3px 4px var(--ink)}
+.dashboard-poster:after {position:absolute;content:"✦";right:5%;top:-.35em;color:#f5ecff;font:clamp(160px,19vw,280px)/1 Georgia;transform:rotate(15deg);pointer-events:none;z-index:-1}
+.dashboard-poster h1 {font-size:clamp(33px,4.6vw,68px);overflow-wrap:anywhere}
+.dashboard-stats {border:var(--rule);border-radius:8px;overflow:hidden;background:var(--ink);gap:1px}
+.dashboard-stats>div {border:0;border-radius:0;background:var(--paper)}
+.dashboard-stats>div>div>div {background:#d4ff56;border:var(--rule);border-radius:50%}
+.dashboard-stats>div>p {font-variant-numeric:tabular-nums}
+.plan-board {border:var(--rule);border-radius:8px}
+.map-workspace {height:100vh;height:100dvh}
+.map-workspace aside {border-color:var(--ink);background:var(--paper)}
+.map-list-title {font-size:36px;background:#e1d5f0;border-bottom:var(--rule);padding:20px 16px;white-space:nowrap}
+.map-list-title em {font-family:Georgia,serif;font-weight:500}
+.map-workspace .map-venues,.map-workspace .map-controls>button,.map-controls>div>button {border:var(--rule);border-radius:8px;background:var(--paper)}
+.map-workspace .map-search>div:first-child {border:1px solid #857e88;background:#fffefa;border-radius:7px}
+.ua-interior .plan-dialog {border:var(--rule);border-radius:12px;background:var(--paper);animation:open-panel .23s ease-out}
+.plan-dialog h2 {font-size:clamp(24px,3.5vw,34px)}
+.plan-dialog>div:first-child,.plan-dialog>div:has(>div>h2) {background:#e1d5f0}
+@keyframes open-panel {from {opacity:.7;transform:translateY(12px)} to {opacity:1;transform:none}}
+@media (max-width:767px) {
+ .account-layout {grid-template-columns:1fr;gap:22px;width:min(90%,470px);padding:30px 0 44px;min-height:0}
+ .club-pass {width:100%;height:102px;aspect-ratio:auto;transform:rotate(-2deg);box-shadow:3px 3px var(--ink)}
+ .pass-lettering {font-size:46px;align-self:center;margin:0 6%}
+ .pass-lettering br {display:none}
+ .pass-sheen {width:75px;right:16%;top:10%}
+ .pass-stub {padding:6px 0;width:12%}
+ .pass-stub span {font-size:15px}
+ .account-nav {height:60px}
+ .dashboard-poster:after {opacity:.65}
+ .map-workspace header {height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:8px 12px 10px}
+ .map-search {grid-column:1/-1;grid-row:2;width:100%;max-width:none}
+ .map-workspace header .ua-brand {font-size:26px}
+ .map-venues {top:10px;left:8px;max-width:calc(100% - 16px);padding:4px}
+ .map-controls {top:64px;right:8px}
+}
+@media (min-width:768px) and (max-width:1050px) {
+ .map-controls {top:66px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .ua-interior *, .ua-interior *:after,.ua-interior *:before {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
